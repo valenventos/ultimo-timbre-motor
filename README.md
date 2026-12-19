@@ -220,10 +220,12 @@ Esta sección existe porque el motor está **técnicamente completo y
 normativamente incompleto**, y eso hay que poder leerlo antes de usarlo, no
 después.
 
-Cuatro tareas no las puede hacer el agente ni el código: necesitan un dato que
+Hay tareas que no las puede hacer el agente ni el código: necesitan un dato que
 solo existe en una fuente oficial o en un expediente real. Están **sin marcar**
 en [`tasks.md`](specs/001-motor-calculo-jubilacion/tasks.md) y van a seguir así
 hasta que alguien consiga el dato.
+
+Las cuatro que siguen son las que **cierran el gate de release comercial**.
 
 | Tarea | Qué falta | Por qué bloquea |
 |---|---|---|
@@ -237,6 +239,22 @@ El relevamiento que ya se hizo está en
 con los tres bloqueos que impidieron armar la grilla y las fuentes consultadas
 una por una. No se cargó ningún valor estimado: **`grids/` está vacío a
 propósito**, y un valor inventado ahí produciría un haber convincente y falso.
+
+### Otras tareas que esperan un dato, y no bloquean el gate
+
+Del relevamiento de una liquidación DGCyE 09/2026 —usada solo como muestra para
+calibrar reglas generales— salieron tres tareas manuales más. Se listan aparte
+porque **no** cierran el gate: el motor ya calcula sin ellas, con la duda
+declarada en el informe.
+
+| Tarea | Qué falta | Qué cambia si se resuelve |
+|---|---|---|
+| **T203** | el desarrollo de la sigla del cargo de nivel secundario que trae el recibo | el catálogo lo nombra `modulos_secundaria` por lo que hace; si resultara algo más específico, la entrada se divide |
+| **T204** | la norma que fija la equivalencia módulo ↔ hora cátedra a efectos previsionales (Cuestión #3) | es la que más casos deja `provisional`: con 14 módulos, el umbral de veinte horas del art. 24 inc. b se resuelve distinto según la lectura |
+| **T205** | una resolución del IPS que confirme si la base del **haber** coincide con la del **aporte** (Cuestión #2) | cerraría la última cuestión que condiciona **todo** monto junto con el redondeo |
+
+La estructura del recibo, sin ningún dato personal ni importe, está en
+[`docs/datos-pendientes/estructura-recibo-dgcye.md`](docs/datos-pendientes/estructura-recibo-dgcye.md).
 
 ### El gate de release comercial está cerrado
 
